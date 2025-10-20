@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        p {
+            margin: 10px 0;
+            color: #555;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px 0;
+            width: 80%;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-card">
+        <h1>Edit Profile</h1>
+        <p id="displayName"><strong>Name:</strong> Temi</p>
+        <p id="displayEmail"><strong>Email:</strong> temi@example.com</p>
+        <p id="displayBio"><strong>Bio:</strong> Hello, I am Temi!</p>
+
+        <button onclick="editName()">Edit Name</button>
+        <button onclick="editEmail()">Edit Email</button>
+        <button onclick="editBio()">Edit Bio</button>
+    </div>
+
+    <script>
+        let currentName = "Temi";
+        let currentEmail = "temi@example.com";
+        let currentBio = "Hello, I am Temi!";
+
+        const displayName = document.getElementById("displayName");
+        const displayEmail = document.getElementById("displayEmail");
+        const displayBio = document.getElementById("displayBio");
+
+        function editName() {
+            let newName = prompt("Enter your new name:", currentName);
+            if (newName && newName.trim() !== "" && newName.trim().toLowerCase() !== currentName.toLowerCase()) {
+                let confirmName = confirm(`You typed "${newName}". Do you want to save this as your new name?`);
+                if (confirmName) {
+                    currentName = newName.trim();
+                    displayName.innerHTML = `<strong>Name:</strong> ${currentName}`;
+                    alert("Name updated successfully!");
+                } else {
+                    alert("Name update canceled.");
+                }
+            } else {
+                alert("Please enter a valid new name.");
+            }
+        }
+
+        function editEmail() {
+            let newEmail = prompt("Enter your new email:", currentEmail);
+            if (newEmail && newEmail.trim() !== "" && newEmail.trim().toLowerCase() !== currentEmail.toLowerCase()) {
+                let confirmEmail = confirm(`You typed "${newEmail}". Do you want to save this as your new email?`);
+                if (confirmEmail) {
+                    currentEmail = newEmail.trim();
+                    displayEmail.innerHTML = `<strong>Email:</strong> ${currentEmail}`;
+                    alert("Email updated successfully!");
+                } else {
+                    alert("Email update canceled.");
+                }
+            } else {
+                alert("Please enter a valid new email.");
+            }
+        }
+
+        function editBio() {
+            let newBio = prompt("Enter your new bio:", currentBio);
+            if (newBio && newBio.trim() !== "" && newBio.trim().toLowerCase() !== currentBio.toLowerCase()) {
+                let confirmBio = confirm(`You typed "${newBio}". Do you want to save this as your new bio?`);
+                if (confirmBio) {
+                    currentBio = newBio.trim();
+                    displayBio.innerHTML = `<strong>Bio:</strong> ${currentBio}`;
+                    alert("Bio updated successfully!");
+                } else {
+                    alert("Bio update canceled.");
+                }
+            } else {
+                alert("Please enter a valid new bio.");
+            }
+        }
+    </script>
+</body>
+</html>
